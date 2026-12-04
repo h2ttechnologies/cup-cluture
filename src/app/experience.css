@@ -943,3 +943,6 @@ a.cc-hx-app:hover{transform:translateY(-2px);box-shadow:0 10px 18px -8px rgba(72
   .cc-na-rail .cc-na-add{height:42px;padding:0 16px}
 }
 @media(max-width:360px){.cc-na-rail .cc-na-card{flex-basis:84%}.cc-na-rail .cc-na-add>span{font-size:12px;gap:6px}.cc-na-rail .cc-na-add>span svg{width:15px;height:15px}.cc-na-rail .cc-na-add{width:auto;padding:0 14px}}
+.cc-ft-phone span{display:grid;gap:3px}
+.cc-ft-phone small{font:700 9px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a98a6c}
+.cc-ft-phone{color:#fff3e2;font-weight:700;font-size:15px;letter-spacing:.02em}

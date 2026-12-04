@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { SWIGGY_URL, ZOMATO_URL } from "@/lib/links";
-import { ArrowRight, ArrowUp, ArrowUpRight, Clock3, Coffee, Instagram, MapPin, Navigation } from "lucide-react";
+import { CAFE_PHONE, CAFE_PHONE_TEL, SWIGGY_URL, ZOMATO_URL } from "@/lib/links";
+import { ArrowRight, ArrowUp, ArrowUpRight, Clock3, Coffee, Instagram, MapPin, Navigation, Phone } from "lucide-react";
 
 type FooterProps = { locationName: string; locationUrl: string; openingHours?: string; onPrivacy: () => void; onTerms: () => void };
 
@@ -63,6 +63,7 @@ export function SiteFooter({ locationName, locationUrl, openingHours, onPrivacy,
         <motion.div className="cc-ft-col cc-ft-visit" variants={column}>
           <h3>Come visit</h3>
           <a className="cc-ft-info" href={locationUrl} target="_blank" rel="noreferrer"><MapPin size={16}/><span>{locationName}</span></a>
+          <a className="cc-ft-info cc-ft-phone" href={`tel:${CAFE_PHONE_TEL}`} aria-label={`Call Cup Culture on ${CAFE_PHONE}`}><Phone size={16}/><span><small>Call us</small>{CAFE_PHONE}</span></a>
           <div className="cc-ft-info"><Clock3 size={16}/><span>{openingHours || "Opening hours coming soon"}</span></div>
           <span className="cc-ft-badge"><i/> Dine in · Takeaway · Delivery</span>
           <div className="cc-ft-order"><small>Order online</small><a className="swiggy" href={SWIGGY_URL} target="_blank" rel="noreferrer"><b>S</b>Swiggy <ArrowUpRight size={13}/></a><a className="zomato" href={ZOMATO_URL} target="_blank" rel="noreferrer">zomato <ArrowUpRight size={13}/></a></div>
