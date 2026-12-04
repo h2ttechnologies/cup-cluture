@@ -61,6 +61,29 @@ const categoryDescriptions: Record<string, string> = {
   "MILKY MADNESS": "Something smooth for your sweet side.", "ADD ONS": "A little extra for the things you love.", "CC WRAPS": "Good things, neatly wrapped up.",
 };
 
+/** Dishes marked "Most loved" (menu filter and "Loved" tag). Keep in sync with products.is_popular in Supabase (or re-run the seed). */
+export const POPULAR_IDS = [
+  "cc-specials-hot-chocolate",
+  "hot-beverages-hot-chocolate",
+  "cc-specials-crispy-corn",
+  "quick-bites-crispy-corn",
+  "cc-specials-paalkova-bun",
+  "bun-bash-paalkova-bun",
+  "maggi-hub-peri-peri-maggi",
+  "cc-specials-fried-onion-peri-peri-maggi",
+  "maggi-hub-fried-onion-peri-peri-maggi",
+  "spill-the-tea-ginger-tea",
+  "spill-the-tea-elaichi-tea",
+  "hot-beverages-chocolate-tea",
+  "hot-beverages-chocolate-coffee",
+  "burger-mania-fried-chicken-burger",
+  "fries-craze-chicken-loaded-fries",
+  "momos-zone-chicken-momos-fried",
+  "momos-zone-chicken-momos-steamed",
+  "cc-specials-lotus-biscoff-milkshake",
+  "milky-madness-lotus-biscoff-milkshake",
+];
+
 /** Dishes shown in "New to the table". Keep in sync with products.is_new_arrival in Supabase (or re-run the seed). */
 export const NEW_ARRIVAL_IDS = [
   "cc-wraps-crispy-chicken-wrap",
@@ -81,7 +104,7 @@ export const products: Product[] = menu.flatMap((category) => category.items.map
   categoryId: category.id,
   veg: type === "veg",
   image: productImages[name] || categoryImages[category.name],
-  popular: ["CC SPECIALS", "SANDWICH CULTURE", "BURGER MANIA", "MOMOS ZONE", "MILKY MADNESS"].includes(category.name) && index === 0,
+  popular: POPULAR_IDS.includes(`${category.id}-${slugify(name)}`),
   isNew: NEW_ARRIVAL_IDS.includes(`${category.id}-${slugify(name)}`),
   available: true,
   description: categoryDescriptions[category.name],
