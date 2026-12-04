@@ -61,6 +61,17 @@ const categoryDescriptions: Record<string, string> = {
   "MILKY MADNESS": "Something smooth for your sweet side.", "ADD ONS": "A little extra for the things you love.", "CC WRAPS": "Good things, neatly wrapped up.",
 };
 
+/** Dishes shown in "New to the table". Keep in sync with products.is_new_arrival in Supabase (or re-run the seed). */
+export const NEW_ARRIVAL_IDS = [
+  "cc-wraps-crispy-chicken-wrap",
+  "cc-wraps-golden-egg-wrap",
+  "milky-madness-kadala-mittai-milkshake",
+  "cc-wraps-schezwan-paneer-wrap",
+  "ice-culture-pineapple-iced-tea",
+  "spill-the-tea-pineapple-tea",
+  "ice-culture-rose-iced-tea",
+];
+
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const products: Product[] = menu.flatMap((category) => category.items.map(([name, price, type], index) => ({
   id: `${category.id}-${slugify(name)}`,
@@ -71,7 +82,7 @@ export const products: Product[] = menu.flatMap((category) => category.items.map
   veg: type === "veg",
   image: productImages[name] || categoryImages[category.name],
   popular: ["CC SPECIALS", "SANDWICH CULTURE", "BURGER MANIA", "MOMOS ZONE", "MILKY MADNESS"].includes(category.name) && index === 0,
-  isNew: category.id === "cc-specials" && [2, 4].includes(index),
+  isNew: NEW_ARRIVAL_IDS.includes(`${category.id}-${slugify(name)}`),
   available: true,
   description: categoryDescriptions[category.name],
 })));
