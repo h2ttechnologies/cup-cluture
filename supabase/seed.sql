@@ -20,9 +20,9 @@ on conflict(id) do update set name=excluded.name,display_order=excluded.display_
 insert into public.products(id,category_id,name,price,is_veg,is_popular,is_new_arrival,display_order) values
 ('cc-specials-hot-chocolate','cc-specials','Hot Chocolate',60,true,true,false,0),
 ('cc-specials-crispy-corn','cc-specials','Crispy Corn',99,true,false,false,1),
-('cc-specials-paalkova-bun','cc-specials','Paalkova Bun',60,true,false,true,2),
+('cc-specials-paalkova-bun','cc-specials','Paalkova Bun',60,true,false,false,2),
 ('cc-specials-fried-onion-peri-peri-maggi','cc-specials','Fried Onion Peri Peri Maggi',79,true,false,false,3),
-('cc-specials-lotus-biscoff-milkshake','cc-specials','Lotus Biscoff Milkshake',139,true,false,true,4),
+('cc-specials-lotus-biscoff-milkshake','cc-specials','Lotus Biscoff Milkshake',139,true,false,false,4),
 ('spill-the-tea-regular-tea','spill-the-tea','Regular Tea',25,true,false,false,0),
 ('spill-the-tea-ginger-tea','spill-the-tea','Ginger Tea',30,true,false,false,1),
 ('spill-the-tea-elaichi-tea','spill-the-tea','Elaichi Tea',30,true,false,false,2),
@@ -32,7 +32,7 @@ insert into public.products(id,category_id,name,price,is_veg,is_popular,is_new_a
 ('spill-the-tea-lemon-tea','spill-the-tea','Lemon Tea',20,true,false,false,6),
 ('spill-the-tea-honey-lemon-tea','spill-the-tea','Honey Lemon Tea',25,true,false,false,7),
 ('spill-the-tea-ginger-lemon-tea','spill-the-tea','Ginger Lemon Tea',25,true,false,false,8),
-('spill-the-tea-pineapple-tea','spill-the-tea','Pineapple Tea',40,true,false,false,9),
+('spill-the-tea-pineapple-tea','spill-the-tea','Pineapple Tea',40,true,false,true,9),
 ('coffee-buzz-filter-coffee','coffee-buzz','Filter Coffee',30,true,false,false,0),
 ('coffee-buzz-black-coffee','coffee-buzz','Black Coffee',25,true,false,false,1),
 ('coffee-buzz-jaggery-coffee','coffee-buzz','Jaggery Coffee',35,true,false,false,2),
@@ -76,8 +76,8 @@ insert into public.products(id,category_id,name,price,is_veg,is_popular,is_new_a
 ('maggi-hub-fried-onion-peri-peri-maggi','maggi-hub','Fried Onion Peri Peri Maggi',79,true,false,false,4),
 ('maggi-hub-egg-maggi','maggi-hub','Egg Maggi',99,false,false,false,5),
 ('ice-culture-lemonade-iced-tea','ice-culture','Lemonade Iced Tea',99,true,false,false,0),
-('ice-culture-pineapple-iced-tea','ice-culture','Pineapple Iced Tea',129,true,false,false,1),
-('ice-culture-rose-iced-tea','ice-culture','Rose Iced Tea',129,true,false,false,2),
+('ice-culture-pineapple-iced-tea','ice-culture','Pineapple Iced Tea',129,true,false,true,1),
+('ice-culture-rose-iced-tea','ice-culture','Rose Iced Tea',129,true,false,true,2),
 ('ice-culture-iced-coffee','ice-culture','Iced Coffee',139,true,false,false,3),
 ('milky-madness-lotus-biscoff-milkshake','milky-madness','Lotus Biscoff Milkshake',139,true,true,false,0),
 ('milky-madness-choco-milkshake','milky-madness','Choco Milkshake',89,true,false,false,1),
@@ -87,14 +87,14 @@ insert into public.products(id,category_id,name,price,is_veg,is_popular,is_new_a
 ('milky-madness-boost-milkshake','milky-madness','Boost Milkshake',69,true,false,false,5),
 ('milky-madness-horlicks-milkshake','milky-madness','Horlicks Milkshake',99,true,false,false,6),
 ('milky-madness-rose-milk','milky-madness','Rose Milk',59,true,false,false,7),
-('milky-madness-kadala-mittai-milkshake','milky-madness','Kadala Mittai Milkshake',119,true,false,false,8),
+('milky-madness-kadala-mittai-milkshake','milky-madness','Kadala Mittai Milkshake',119,true,false,true,8),
 ('add-ons-cheese-slice','add-ons','Cheese Slice',20,true,false,false,0),
 ('add-ons-peri-peri-masala','add-ons','Peri Peri Masala',10,true,false,false,1),
 ('add-ons-mayo','add-ons','Mayo',10,true,false,false,2),
 ('add-ons-butter','add-ons','Butter',15,true,false,false,3),
-('cc-wraps-schezwan-paneer-wrap','cc-wraps','Schezwan Paneer Wrap',129,true,false,false,0),
-('cc-wraps-golden-egg-wrap','cc-wraps','Golden Egg Wrap',109,false,false,false,1),
-('cc-wraps-crispy-chicken-wrap','cc-wraps','Crispy Chicken Wrap',139,false,false,false,2)
+('cc-wraps-schezwan-paneer-wrap','cc-wraps','Schezwan Paneer Wrap',129,true,false,true,0),
+('cc-wraps-golden-egg-wrap','cc-wraps','Golden Egg Wrap',109,false,false,true,1),
+('cc-wraps-crispy-chicken-wrap','cc-wraps','Crispy Chicken Wrap',139,false,false,true,2)
 on conflict(id) do update set category_id=excluded.category_id,name=excluded.name,price=excluded.price,is_veg=excluded.is_veg,is_popular=excluded.is_popular,is_new_arrival=excluded.is_new_arrival,display_order=excluded.display_order;
 
 insert into public.product_addons(id,name,price) values
